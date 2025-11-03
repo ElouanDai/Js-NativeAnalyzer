@@ -23,6 +23,7 @@ import { BaseEdge, BaseNode, BaseExplicitGraph, NodeID } from '../../core/graph/
 import { CGStat } from '../common/Statistics';
 import { UNKNOWN_FILE_NAME } from '../../core/common/Const';
 import { CallSite, CallSiteID, CallSiteManager, DynCallSite, ICallSite } from './CallSite';
+import { CallGraphJsonPrinter } from '../../save/CallGraphJsonPrinter';
 
 export type Method = MethodSignature;
 export type FuncID = number;
@@ -120,6 +121,10 @@ export class CallGraph extends BaseExplicitGraph {
     private stmtToDynCallSitemap: Map<Stmt, DynCallSite> = new Map();
     private methodToCGNodeMap: Map<string, NodeID> = new Map();
     private callPairToEdgeMap: Map<string, CallGraphEdge> = new Map();
+
+    public getCallPairEdges(): Map<string, CallGraphEdge> {
+        return this.callPairToEdgeMap;
+    }
     private methodToCallSiteMap: Map<FuncID, Set<CallSite>> = new Map();
     private entries!: NodeID[];
     private cgStat: CGStat;
@@ -339,6 +344,11 @@ export class CallGraph extends BaseExplicitGraph {
         if (entry) {
             printer.setStartID(entry);
         }
+        PrinterBuilder.dump(printer, name);
+    }
+
+    public dump2Json(name: string): void {
+        let printer = new CallGraphJsonPrinter(this);
         PrinterBuilder.dump(printer, name);
     }
 

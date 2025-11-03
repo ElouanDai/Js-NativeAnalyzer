@@ -4,7 +4,8 @@
     ".ts",
     ".js",
     ".d.ets",
-    ".d.ts"
+    ".d.ts",
+    ".tsx"
   ],
   "enableLeadingComments": false,
   "enableBuiltIn": true,
