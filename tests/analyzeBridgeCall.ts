@@ -2,7 +2,7 @@ import { ArkAssignStmt, ArkInvokeStmt, ArkPtrInvokeExpr, ArkStaticInvokeExpr, Ar
 import * as fs from 'fs';
 import * as path from 'path';
 import { StringConstant } from "../src/core/base/Constant";
- const projectDir = "/Users/bytedance/File/openharmony/douyin_main_frame_lynx";
+ const projectDir = "/Users/bytedance/File/openharmony/OneAppBench/UILayout/LayoutStateLossOnResize";
 // const projectDir = "/Users/bytedance/File/openharmony/douyin_main_frame_lynx/apps/aweme_museum/src/pages/share_popup";
 
 // 初始化配置和场景
